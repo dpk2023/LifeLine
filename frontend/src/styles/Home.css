@@ -1,0 +1,320 @@
+.home-page {
+  color: #252525;
+}
+
+/* Hero */
+
+.hero-section {
+  min-height: 530px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: linear-gradient(120deg, #fff5f5, #ffffff);
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #d62839;
+  background: #ffe5e8;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-content h1 {
+  font-size: 62px;
+  line-height: 1.15;
+  margin: 25px 0;
+  color: #222;
+}
+
+.hero-content h1 span {
+  color: #d62839;
+}
+
+.hero-content p {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 14px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: #d62839;
+  color: white;
+}
+
+.secondary-btn {
+  border: 1px solid #d62839;
+  color: #d62839;
+}
+
+/* Hero Visual */
+
+.hero-visual {
+  width: 390px;
+  height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffe5e8;
+  border-radius: 50% 40% 45% 35%;
+}
+
+.blood-card {
+  width: 270px;
+  padding: 35px 25px;
+  background: white;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+.blood-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  background: #d62839;
+  color: white;
+  border-radius: 50%;
+  font-size: 40px;
+}
+
+.blood-card h2 {
+  margin: 18px 0 10px;
+}
+
+.blood-card p {
+  color: #777;
+  line-height: 1.5;
+}
+
+.blood-card span {
+  display: block;
+  color: #d62839;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* Common Sections */
+
+.services-section,
+.how-section {
+  padding: 85px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span,
+.why-content > span {
+  color: #d62839;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #777;
+}
+
+/* Services */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 35px 25px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.service-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* How it works */
+
+.how-section {
+  background: #fff5f5;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.step-number {
+  color: #d62839;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.step-card h3 {
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* Why LifeLine */
+
+.why-section {
+  padding: 85px 12%;
+}
+
+.why-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.why-content h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.why-content p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.why-content ul {
+  margin-top: 25px;
+  list-style: none;
+}
+
+.why-content li {
+  margin: 15px 0;
+}
+
+.why-content li::before {
+  content: "✓";
+  color: #d62839;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+/* CTA */
+
+.cta-section {
+  padding: 70px 20px;
+  text-align: center;
+  background: #d62839;
+  color: white;
+}
+
+.cta-section h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.cta-section p {
+  margin-bottom: 25px;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: white;
+  color: #d62839;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 7px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    max-width: 100%;
+  }
+
+  .services-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-section {
+    padding: 60px 20px;
+  }
+
+  .section-heading h2,
+  .why-content h2,
+  .cta-section h2 {
+    font-size: 28px;
+  }
+}

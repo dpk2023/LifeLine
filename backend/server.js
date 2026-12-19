@@ -19,6 +19,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/blood-requests", require("./routes/bloodRequestRoutes"));
 
 const PORT = process.env.PORT || 5000;
 
