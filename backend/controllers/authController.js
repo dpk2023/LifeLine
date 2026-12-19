@@ -1,5 +1,6 @@
-const User = require("../models/User")
+const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+const cookieOptions = require("../utils/cookieOptions");
 
 const generateToken = (userId) => {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
@@ -7,7 +8,7 @@ const generateToken = (userId) => {
   });
 };
 
-
+// Register User
 const registerUser = async (req, res) => {
   try {
     const { name, email, phone, password, roles } = req.body;
@@ -27,7 +28,6 @@ const registerUser = async (req, res) => {
     }
 
     const allowedRoles = ["patient", "donor", "bloodBank"];
-
     const selectedRoles = roles || ["patient"];
 
     if (
@@ -42,8 +42,11 @@ const registerUser = async (req, res) => {
       });
     }
 
+    const normalizedEmail = email.toLowerCase().trim();
+    const normalizedPhone = phone.trim();
+
     const existingUser = await User.findOne({
-      $or: [{ email }, { phone }],
+      $or: [{ email: normalizedEmail }, { phone: normalizedPhone }],
     });
 
     if (existingUser) {
@@ -55,13 +58,14 @@ const registerUser = async (req, res) => {
 
     const user = await User.create({
       name,
-      email,
-      phone,
+      email: normalizedEmail,
+      phone: normalizedPhone,
       password,
       roles: selectedRoles,
     });
 
-    res.status(201).json({
+
+    return res.status(201).json({
       success: true,
       message: "Registration successful",
       user: {
@@ -71,17 +75,16 @@ const registerUser = async (req, res) => {
         phone: user.phone,
         roles: user.roles,
       },
-      token: generateToken(user._id),
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
-
+// Login User
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -111,7 +114,11 @@ const loginUser = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    const token = generateToken(user._id);
+
+    res.cookie("lifeline_token", token, cookieOptions);
+
+    return res.status(200).json({
       success: true,
       message: "Login successful",
       user: {
@@ -122,14 +129,48 @@ const loginUser = async (req, res) => {
         roles: user.roles,
         isVerified: user.isVerified,
       },
-      token: generateToken(user._id),
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
   }
 };
 
-module.exports = { registerUser, loginUser };
+// Get Logged-in User
+const getMe = async (req, res) => {
+  return res.status(200).json({
+    success: true,
+    user: {
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+      phone: req.user.phone,
+      roles: req.user.roles,
+      isVerified: req.user.isVerified,
+    },
+  });
+};
+
+// Logout User
+const logoutUser = async (req, res) => {
+  res.clearCookie("lifeline_token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+  getMe,
+  logoutUser,
+};
