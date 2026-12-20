@@ -6,7 +6,7 @@ The platform simplifies blood requests, donor coordination, blood bank inventory
 
 ---
 
-## 📌 Problem Statement
+##  Problem Statement
 
 During medical emergencies, finding compatible blood donors and checking blood availability can be challenging and time-consuming.
 
@@ -14,9 +14,9 @@ LifeLine aims to simplify this process by providing a centralized platform where
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-### 🔐 Authentication & Authorization
+###  Authentication & Authorization
 - User registration and login.
 - JWT-based authentication.
 - Secure password hashing using bcryptjs.
@@ -24,7 +24,7 @@ LifeLine aims to simplify this process by providing a centralized platform where
 - Role-based access control.
 - Protected routes and dashboards.
 
-### 🏥 Patient Module
+###  Patient Module
 - Create and manage blood requests.
 - Specify blood group, required units, hospital details, urgency, and required date.
 - View and manage submitted requests.
@@ -35,7 +35,7 @@ LifeLine aims to simplify this process by providing a centralized platform where
 - Confirm donation completion.
 - Track blood request progress through a timeline.
 
-### 🩸 Donor Module
+###  Donor Module
 - Create and update donor profiles.
 - Manage donor availability.
 - View incoming blood requests.
@@ -44,14 +44,14 @@ LifeLine aims to simplify this process by providing a centralized platform where
 - Access donation history.
 - Receive notifications about relevant blood requests.
 
-### 🏦 Blood Bank Module
+### Blood Bank Module
 - Register as a blood bank.
 - Submit registration details for admin verification.
 - Manage blood inventory.
 - Update available units for different blood groups.
 - View verification and account status.
 
-### 🛡️ Admin Module
+###  Admin Module
 - View and manage registered donors.
 - Verify donor accounts.
 - Manage donor account status.
@@ -59,20 +59,20 @@ LifeLine aims to simplify this process by providing a centralized platform where
 - Approve or reject blood bank verification requests.
 - Activate or deactivate blood bank accounts.
 
-### 🔔 Notification System
+###  Notification System
 - Notifications for new blood requests.
 - Donor response notifications.
 - Donation completion notifications.
 - Blood request cancellation notifications.
 - Read and unread notification management.
 
-### 📍 Location-Based Search
+###  Location-Based Search
 - Find nearby eligible donors.
 - Search nearby verified blood banks.
 - Geospatial queries using MongoDB.
 - Location-based matching within a defined search radius.
 
-### 📊 Blood Request Tracking
+### Blood Request Tracking
 - Track blood request status.
 - View donor acceptance and rejection events.
 - Monitor completed and remaining units.
@@ -80,7 +80,7 @@ LifeLine aims to simplify this process by providing a centralized platform where
 
 ---
 
-## 👥 User Roles
+##  User Roles
 
 LifeLine supports four user roles:
 
@@ -122,7 +122,7 @@ LifeLine supports four user roles:
 
 ---
 
-## 🏗️ Project Architecture
+## Project Architecture
 
 LifeLine follows a client-server architecture.
 
@@ -163,8 +163,46 @@ LifeLine/
 8. Admins verify donors and blood banks.
 
 ---
+## 📸 Application Screenshots
+###1. User Registration
+<img width="1812" height="827" alt="Screenshot 2026-12-20 184321" src="https://github.com/user-attachments/assets/4bb9848d-0245-46b2-a6dc-622554ddc859" />
 
-## ⚙️ Installation & Setup
+
+
+###2. Patient Dashboard
+<img width="1825" height="722" alt="Screenshot 2026-12-20 184109" src="https://github.com/user-attachments/assets/cf31db28-6d8d-4a5e-99a9-b85cc80acf37" />
+<img width="1752" height="568" alt="Screenshot 2026-12-20 184251" src="https://github.com/user-attachments/assets/84bd7d95-65d1-472d-9cf5-4094e3090947" />
+
+<img width="1827" height="713" alt="Screenshot 2026-12-20 184128" src="https://github.com/user-attachments/assets/2b0b5829-860d-416f-ae8e-c689e93167be" />
+
+
+
+
+###3. Donor Dashboard
+<img width="1817" height="965" alt="image" src="https://github.com/user-attachments/assets/209fa409-a597-4700-ad56-799d139c063f" />
+<img width="1820" height="941" alt="image" src="https://github.com/user-attachments/assets/a4bad612-ba28-4f11-bb3e-180f25ff6f74" />
+
+
+
+
+###4. Blood Bank Dashboard
+<img width="1822" height="858" alt="image" src="https://github.com/user-attachments/assets/9c6dda75-4b30-4c2c-8792-487cb3601bae" />
+<img width="1826" height="602" alt="image" src="https://github.com/user-attachments/assets/60094c6d-626a-402c-89f5-c2c689acce52" />
+
+
+
+###5. Admin Dashboard
+<img width="1820" height="803" alt="image" src="https://github.com/user-attachments/assets/67321c89-367b-42fa-b20e-8234fa20a101" />
+<img width="1810" height="707" alt="image" src="https://github.com/user-attachments/assets/acc216dd-adf8-4596-b66c-09d491a3d852" />
+
+
+###6. Nearby Blood Bank Search
+<img width="1783" height="617" alt="image" src="https://github.com/user-attachments/assets/9ab6576d-f4de-4b42-9d10-6b2c7a146ed4" />
+<img width="1781" height="630" alt="image" src="https://github.com/user-attachments/assets/b628f787-fb7a-46d4-b6e9-45a2742b7fc6" />
+
+
+
+##  Installation & Setup
 
 Follow these steps to run LifeLine locally.
 
@@ -241,7 +279,7 @@ Vite will display the local frontend URL in the terminal.
 
 ---
 
-## 🔑 Environment Variables
+##  Environment Variables
 
 The backend requires the following environment variables:
 
@@ -251,11 +289,10 @@ The backend requires the following environment variables:
 | `MONGO_URI` | MongoDB connection string |
 | `JWT_SECRET` | Secret key used for JWT authentication |
 
-**Important:** Never commit your actual `.env` file or expose database credentials and JWT secrets publicly.
 
 ---
 
-## 🔌 API Modules
+##  API Modules
 
 The backend exposes REST API modules for the following functionalities:
 
@@ -273,7 +310,7 @@ All protected endpoints require valid authentication and appropriate role permis
 
 ---
 
-## 🔒 Security
+##  Security
 
 LifeLine incorporates several security practices:
 
@@ -287,7 +324,7 @@ LifeLine incorporates several security practices:
 
 ---
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
 Potential improvements for future development:
 
@@ -299,17 +336,22 @@ Potential improvements for future development:
 - Additional notification delivery channels.
 
 ---
+## AI Development Experience – Code0
 
-## 👨‍💻 Author
+During the development of LifeLine, I used Code0, an AI-powered VS Code extension, as a development assistant to support different stages of the application development process.
+Code0 helped me understand existing code, explore implementation approaches, generate suggestions, and identify potential issues during development.
+I used AI assistance while working on backend APIs, frontend components, database integration, and debugging. However, I reviewed the generated suggestions, made necessary modifications, and independently verified the implementation through application testing.
+The primary goal was to use AI as a productivity tool while maintaining control over the application's architecture, implementation decisions, and overall functionality.
 
-**Dhruv**
+## Specific Development Activities Where Code0 Helped
+### 1. Backend API Development
+Used Code0 to explore API implementation approaches and understand backend route and controller structure.
+### 2. Authentication and Authorization
+Used AI assistance to understand JWT-based authentication, protected routes, and role-based access control.
+### 3. Frontend Component Development
+Used Code0 to explore React component structure and implementation approaches for dashboard interfaces.
+### 4. Database Integration
+Used AI assistance to understand MongoDB and Mongoose schema design and database operations.
+### 5. Debugging and Code Refactoring
+Used Code0 to investigate potential errors, understand code issues, and explore possible improvements. Changes were reviewed and tested independently.
 
-GitHub: [@dpk2023](https://github.com/dpk2023)
-
-Project Repository: [LifeLine](https://github.com/dpk2023/LifeLine)
-
----
-
-## 📄 License
-
-This project is currently available for educational and portfolio purposes.
