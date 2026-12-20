@@ -3,6 +3,9 @@ const dotenv = require("dotenv");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
+const bloodBankRoutes = require("./routes/bloodBankRoutes");
+const bloodInventoryRoutes = require("./routes/bloodInventoryRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 dotenv.config();
 
@@ -20,6 +23,11 @@ app.use(cookieParser());
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/blood-requests", require("./routes/bloodRequestRoutes"));
+app.use("/api/donors", require("./routes/donorRoutes"));
+app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/blood-banks", bloodBankRoutes);
+app.use("/api/blood-inventory", bloodInventoryRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -1,0 +1,234 @@
+.bloodbank-container {
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  color: #263238;
+}
+
+.bloodbank-container > h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+  color: #b71c1c;
+}
+
+.bloodbank-container > p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Registration Form */
+
+.bloodbank-form {
+  max-width: 650px;
+  margin-top: 25px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bloodbank-form input,
+.bloodbank-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.bloodbank-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.bloodbank-form input:focus,
+.bloodbank-form textarea:focus {
+  border-color: #c62828;
+  box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.1);
+}
+
+/* Buttons */
+
+.bloodbank-form button,
+.inventory-form button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #c62828;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.bloodbank-form button:hover,
+.inventory-form button:hover {
+  background: #a51d1d;
+}
+
+/* Profile Section */
+
+.bloodbank-profile {
+  margin: 25px 0 35px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-left: 5px solid #c62828;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.bloodbank-profile h2 {
+  margin: 0 0 20px;
+  color: #b71c1c;
+  font-size: 23px;
+}
+
+.bloodbank-profile p {
+  margin: 12px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Inventory Section */
+
+.inventory-section {
+  margin-top: 30px;
+}
+
+.inventory-section > h2 {
+  margin-bottom: 22px;
+  font-size: 25px;
+  color: #333;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.inventory-card {
+  padding: 25px 15px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inventory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.inventory-card h3 {
+  margin: 0 0 12px;
+  color: #c62828;
+  font-size: 28px;
+}
+
+.inventory-card p {
+  margin: 0;
+  color: #555;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Inventory Update Form */
+
+.inventory-form {
+  max-width: 500px;
+  margin-top: 35px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.inventory-form h3 {
+  margin: 0 0 5px;
+  font-size: 20px;
+}
+
+.inventory-form select,
+.inventory-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.inventory-form select:focus,
+.inventory-form input:focus {
+  border-color: #c62828;
+}
+
+/* Messages */
+
+.error-message {
+  padding: 12px 15px;
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+.success-message {
+  padding: 12px 15px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 7px;
+  margin: 15px 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .inventory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .bloodbank-container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .bloodbank-container > h1 {
+    font-size: 24px;
+  }
+
+  .inventory-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .inventory-card {
+    padding: 20px 10px;
+  }
+
+  .bloodbank-profile,
+  .bloodbank-form,
+  .inventory-form {
+    padding: 18px;
+  }
+}

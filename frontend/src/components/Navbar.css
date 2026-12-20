@@ -1,0 +1,105 @@
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-bell {
+  position: relative;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -2px;
+  right: -5px;
+  background: #e63946;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 340px;
+  max-height: 420px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.notification-header button {
+  border: none;
+  background: none;
+  color: #e63946;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.notification-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 13px 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.notification-item.unread {
+  background: #fff4f4;
+}
+
+.notification-item.read {
+  background: white;
+}
+
+.notification-item h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.notification-item p {
+  margin: 0 0 7px;
+  font-size: 13px;
+  color: #555;
+}
+
+.notification-item small {
+  color: #888;
+  font-size: 11px;
+}
+
+.no-notifications {
+  text-align: center;
+  padding: 25px 10px;
+  color: #888;
+  font-size: 14px;
+}

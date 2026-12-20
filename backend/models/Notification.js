@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const notificationSchema = new mongoose.Schema(
   {
-    recipient: {
+    user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
@@ -11,28 +11,30 @@ const notificationSchema = new mongoose.Schema(
     title: {
       type: String,
       required: true,
+      trim: true,
     },
 
     message: {
       type: String,
       required: true,
+      trim: true,
     },
 
     type: {
       type: String,
       enum: [
-        "blood_request",
-        "request_accepted",
-        "request_rejected",
+        "new_request",
+        "donor_response",
+        "donation_completed",
+        "request_cancelled",
         "request_updated",
-        "verification",
-        "general",
       ],
-      default: "general",
+      required: true,
     },
 
-    referenceId: {
+    relatedRequest: {
       type: mongoose.Schema.Types.ObjectId,
+      ref: "BloodRequest",
       default: null,
     },
 
@@ -44,6 +46,6 @@ const notificationSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-notificationSchema.index({ recipient: 1, isRead: 1 });
+notificationSchema.index({ user: 1, isRead: 1, createdAt: -1 });
 
 module.exports = mongoose.model("Notification", notificationSchema);

@@ -53,6 +53,20 @@ const donorProfileSchema = new mongoose.Schema(
       default: 0,
       min: 0,
     },
+        donationHistory: [
+      {
+        bloodRequest: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "BloodRequest",
+          required: true,
+        },
+
+        donatedAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
   },
   { timestamps: true }
 );

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import api from "../../services/api";
-import "../../styles/RequestBlood.css";
+import "../../styles/PatientDashboard.css";
 
 const RequestBlood = () => {
   const [formData, setFormData] = useState({
@@ -26,7 +26,7 @@ const RequestBlood = () => {
 
   const getLocation = () => {
     if (!navigator.geolocation) {
-      setMessage("Geolocation is not supported by your browser.");
+      setMessage("Geolocation is not supported.");
       return;
     }
 
@@ -37,11 +37,12 @@ const RequestBlood = () => {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
         }));
+
         setMessage("Location captured successfully.");
       },
       () => {
         setMessage("Unable to get location. Please allow location access.");
-      },
+      }
     );
   };
 
@@ -49,7 +50,7 @@ const RequestBlood = () => {
     e.preventDefault();
     setMessage("");
 
-    if (!formData.latitude || !formData.longitude) {
+    if (formData.latitude === "" || formData.longitude === "") {
       setMessage("Please capture your location first.");
       return;
     }
@@ -78,17 +79,13 @@ const RequestBlood = () => {
       });
     } catch (error) {
       setMessage(
-        error.response?.data?.message || "Failed to create blood request.",
+        error.response?.data?.message || "Failed to create blood request."
       );
     } finally {
       setLoading(false);
     }
   };
-  const minDateTime = new Date(
-    Date.now() - new Date().getTimezoneOffset() * 60000,
-  )
-    .toISOString()
-    .slice(0, 16);
+
   return (
     <div className="request-form-container">
       <h2>Create Blood Request</h2>
@@ -103,11 +100,13 @@ const RequestBlood = () => {
           required
         >
           <option value="">Select Blood Group</option>
-          {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((group) => (
-            <option key={group} value={group}>
-              {group}
-            </option>
-          ))}
+          {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map(
+            (group) => (
+              <option key={group} value={group}>
+                {group}
+              </option>
+            )
+          )}
         </select>
 
         <label>Units Required</label>
@@ -140,13 +139,17 @@ const RequestBlood = () => {
         />
 
         <button type="button" onClick={getLocation}>
-          {formData.latitude
+          {formData.latitude !== ""
             ? "Location Captured ✓"
             : "Use My Current Location"}
         </button>
 
         <label>Urgency</label>
-        <select name="urgency" value={formData.urgency} onChange={handleChange}>
+        <select
+          name="urgency"
+          value={formData.urgency}
+          onChange={handleChange}
+        >
           <option value="normal">Normal</option>
           <option value="urgent">Urgent</option>
           <option value="critical">Critical</option>
@@ -156,7 +159,6 @@ const RequestBlood = () => {
         <input
           type="datetime-local"
           name="requiredBy"
-          min={minDateTime}
           value={formData.requiredBy}
           onChange={handleChange}
           required

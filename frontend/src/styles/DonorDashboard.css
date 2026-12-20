@@ -1,0 +1,348 @@
+.donor-dashboard {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  color: #252525;
+}
+
+.donor-welcome {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  color: white;
+  padding: 35px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.donor-welcome h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.donor-welcome p {
+  opacity: 0.9;
+}
+
+.donor-message {
+  padding: 14px 18px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.availability-card,
+.donor-profile-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+  margin-bottom: 25px;
+}
+
+.availability-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.availability-card h3,
+.donor-profile-card h2 {
+  margin-bottom: 10px;
+}
+
+.availability-card p {
+  color: #666;
+}
+
+.availability-card strong {
+  color: #15803d;
+}
+
+.donor-profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.donor-profile-card label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.donor-profile-card input,
+.donor-profile-card select,
+.donor-profile-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.donor-profile-card textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.donor-profile-card input:focus,
+.donor-profile-card select:focus,
+.donor-profile-card textarea:focus {
+  outline: none;
+  border-color: #dc2626;
+}
+
+.donor-profile-card button,
+.availability-card button {
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.donor-profile-card button {
+  background: #dc2626;
+  color: white;
+  margin-top: 10px;
+}
+
+.donor-profile-card button:hover {
+  background: #b91c1c;
+}
+
+.availability-card .available-btn {
+  background: #15803d;
+  color: white;
+}
+
+.availability-card .unavailable-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.availability-card button:hover {
+  opacity: 0.85;
+}
+
+.location-status {
+  color: #15803d;
+  font-size: 14px;
+}
+
+.donor-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.donor-stats div {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.donor-stats h3 {
+  color: #dc2626;
+  font-size: 25px;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.donor-stats p {
+  color: #666;
+}
+
+.donor-loading {
+  text-align: center;
+  padding: 100px 20px;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .donor-dashboard {
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .availability-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .donor-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .donor-welcome {
+    padding: 25px;
+  }
+
+  .donor-welcome h1 {
+    font-size: 24px;
+  }
+}
+
+.incoming-requests {
+  margin-top: 30px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.incoming-requests h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.requests-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.request-card {
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fffafa;
+}
+
+.request-card h3 {
+  color: #c62828;
+  margin-bottom: 15px;
+}
+
+.request-card p {
+  margin: 10px 0;
+  color: #555;
+}
+
+.request-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.request-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+}
+
+.request-actions button:first-child {
+  background: #2e7d32;
+}
+
+.request-actions button:last-child {
+  background: #c62828;
+}
+
+.request-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Donation History */
+
+.donation-history-section {
+  margin-top: 30px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.donation-history-section > h2 {
+  font-size: 24px;
+  color: #252525;
+  margin-bottom: 8px;
+}
+
+.donation-history-section > p {
+  color: #666;
+  margin-bottom: 22px;
+}
+
+.donation-history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.donation-history-card {
+  padding: 22px;
+  background: #fffafa;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.donation-history-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.donation-history-card h3 {
+  color: #b91c1c;
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.donation-history-card p {
+  color: #555;
+  margin: 11px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.donation-history-card strong {
+  color: #252525;
+}
+
+.donation-completed-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 13px;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.empty-donation-history {
+  padding: 35px 20px;
+  text-align: center;
+  background: #fffafa;
+  border: 1px dashed #fecaca;
+  border-radius: 10px;
+}
+
+.empty-donation-history h3 {
+  color: #b91c1c;
+  margin-bottom: 8px;
+}
+
+.empty-donation-history p {
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .donation-history-section {
+    padding: 18px;
+  }
+
+  .donation-history-list {
+    grid-template-columns: 1fr;
+  }
+}

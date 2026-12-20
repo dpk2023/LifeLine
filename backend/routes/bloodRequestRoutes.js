@@ -5,6 +5,8 @@ const {
   createBloodRequest,
   getMyBloodRequests,
   cancelBloodRequest,
+  confirmDonation,
+  getRequestTracking,
 } = require("../controllers/bloodRequestController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -21,8 +23,12 @@ const requirePatient = (req, res, next) => {
 };
 
 router.use(protect, requirePatient);
+
+router.get("/my-requests", getMyBloodRequests);
+router.get("/:id/tracking", getRequestTracking);
+
 router.patch("/:id/cancel", cancelBloodRequest);
 router.post("/", createBloodRequest);
-router.get("/my-requests", getMyBloodRequests);
+router.patch("/:id/donors/:donorId/confirm", confirmDonation);
 
 module.exports = router;

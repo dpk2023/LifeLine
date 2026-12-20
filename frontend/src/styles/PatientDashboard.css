@@ -246,3 +246,430 @@
   background: #d62839;
   color: white;
 }
+/* Request Blood Form */
+
+.request-form-container {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.request-form-container h2 {
+  color: #c62828;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.request-form-container > p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.request-form label {
+  font-weight: 600;
+  color: #333;
+  margin-top: 8px;
+}
+
+.request-form input,
+.request-form select,
+.request-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+}
+
+.request-form input:focus,
+.request-form select:focus,
+.request-form textarea:focus {
+  border-color: #c62828;
+}
+
+.request-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.request-form button {
+  padding: 13px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.request-form button:hover {
+  background: #a91f1f;
+}
+
+.request-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.request-message {
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 7px;
+  color: #333;
+}
+
+@media (max-width: 600px) {
+  .request-form-container {
+    margin: 20px 12px;
+    padding: 22px;
+  }
+}
+.donor-responses {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.donor-responses h4 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.donor-response-card {
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.donor-response-card p {
+  margin: 7px 0;
+}
+
+.response-status.accepted {
+  color: #16803c;
+  font-weight: 700;
+}
+
+.response-status.rejected {
+  color: #c62828;
+  font-weight: 700;
+}
+
+.response-status.pending {
+  color: #b7791f;
+  font-weight: 700;
+}
+
+/* Blood Bank Search */
+
+.blood-bank-search {
+  margin: 35px 0;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.blood-bank-search h2 {
+  color: #b71c1c;
+  margin-bottom: 10px;
+}
+
+.blood-bank-search > p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.blood-bank-search-form {
+  display: flex;
+  gap: 15px;
+  max-width: 550px;
+}
+
+.blood-bank-search-form select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.blood-bank-search-form button {
+  padding: 12px 20px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.blood-bank-search-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.blood-bank-results {
+  margin-top: 30px;
+}
+
+.blood-bank-results > h3 {
+  margin-bottom: 18px;
+}
+
+.blood-bank-result-card {
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  border-left: 4px solid #c62828;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.blood-bank-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.blood-bank-result-header h3 {
+  color: #b71c1c;
+  margin: 0;
+}
+
+.blood-bank-result-header span {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.blood-bank-result-card p {
+  margin: 10px 0;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .blood-bank-search {
+    padding: 18px;
+  }
+
+  .blood-bank-search-form {
+    flex-direction: column;
+  }
+
+  .blood-bank-result-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Donor Search */
+
+.blood-bank-search-form select {
+  cursor: pointer;
+}
+
+.blood-bank-result-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blood-bank-result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+}
+```css
+/* Request Tracking */
+
+.track-request-btn {
+  width: 100%;
+  margin: 5px 0 20px;
+  padding: 12px 18px;
+  background: #c62828;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.track-request-btn:hover {
+  background: #a91f1f;
+  transform: translateY(-1px);
+}
+
+.request-tracking {
+  margin: 15px 0 25px;
+  padding: 25px;
+  background: #fafbff;
+  border: 1px solid #e8eaf0;
+  border-radius: 12px;
+}
+
+.request-tracking > h4 {
+  font-size: 20px;
+  color: #252525;
+  margin-bottom: 22px;
+}
+
+/* Tracking Summary */
+
+.tracking-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.tracking-summary > div {
+  padding: 18px 12px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.tracking-summary strong {
+  display: block;
+  font-size: 27px;
+  color: #c62828;
+  margin-bottom: 7px;
+}
+
+.tracking-summary span {
+  display: block;
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Tracking Status */
+
+.tracking-status {
+  margin-bottom: 25px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  color: #444;
+  font-weight: 600;
+}
+
+/* Timeline */
+
+.tracking-timeline {
+  position: relative;
+  padding-left: 8px;
+}
+
+.tracking-event {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+
+.tracking-event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 30px;
+  bottom: 0;
+  width: 2px;
+  background: #b9dfc3;
+}
+
+.tracking-marker {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3f5e8;
+  color: #16803c;
+  border: 2px solid #75c58d;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tracking-event-content {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 0;
+}
+
+.tracking-event-content h5 {
+  color: #292929;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.tracking-event-content p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.tracking-event-content small {
+  color: #999;
+  font-size: 12px;
+}
+
+/* Tracking Responsive Design */
+
+@media (max-width: 600px) {
+  .request-tracking {
+    padding: 17px;
+  }
+
+  .tracking-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tracking-summary > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+  }
+
+  .tracking-summary strong {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .tracking-summary span {
+    font-size: 12px;
+  }
+
+  .tracking-event {
+    gap: 12px;
+  }
+}
